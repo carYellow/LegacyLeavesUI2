@@ -1,14 +1,17 @@
-import { useMemo } from 'react';
-import { Room } from 'livekit-client';
+import { useMemo } from "react";
+import { Room } from "livekit-client";
 import {
   type ReceivedChatMessage,
   type TextStreamData,
   useChat,
   useRoomContext,
   useTranscriptions,
-} from '@livekit/components-react';
+} from "@livekit/components-react";
 
-function transcriptionToChatMessage(textStream: TextStreamData, room: Room): ReceivedChatMessage {
+function transcriptionToChatMessage(
+  textStream: TextStreamData,
+  room: Room,
+): ReceivedChatMessage {
   return {
     id: textStream.streamInfo.id,
     timestamp: textStream.streamInfo.timestamp,
@@ -17,7 +20,7 @@ function transcriptionToChatMessage(textStream: TextStreamData, room: Room): Rec
       textStream.participantInfo.identity === room.localParticipant.identity
         ? room.localParticipant
         : Array.from(room.remoteParticipants.values()).find(
-            (p) => p.identity === textStream.participantInfo.identity
+            (p) => p.identity === textStream.participantInfo.identity,
           ),
   };
 }
@@ -29,7 +32,9 @@ export function useChatMessages() {
 
   const mergedTranscriptions = useMemo(() => {
     const merged: Array<ReceivedChatMessage> = [
-      ...transcriptions.map((transcription) => transcriptionToChatMessage(transcription, room)),
+      ...transcriptions.map((transcription) =>
+        transcriptionToChatMessage(transcription, room),
+      ),
       ...chat.chatMessages,
     ];
     return merged.sort((a, b) => a.timestamp - b.timestamp);

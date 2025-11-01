@@ -1,30 +1,35 @@
-import { type VariantProps } from 'class-variance-authority';
-import { Track } from 'livekit-client';
-import { MicrophoneIcon } from '@phosphor-icons/react/dist/ssr';
-import { AgentControlBar } from '@/components/livekit/agent-control-bar/agent-control-bar';
-import { TrackDeviceSelect } from '@/components/livekit/agent-control-bar/track-device-select';
-import { TrackSelector } from '@/components/livekit/agent-control-bar/track-selector';
-import { TrackToggle } from '@/components/livekit/agent-control-bar/track-toggle';
-import { Alert, AlertDescription, AlertTitle, alertVariants } from '@/components/livekit/alert';
-import { AlertToast } from '@/components/livekit/alert-toast';
-import { Button, buttonVariants } from '@/components/livekit/button';
-import { ChatEntry } from '@/components/livekit/chat-entry';
+import { type VariantProps } from "class-variance-authority";
+import { Track } from "livekit-client";
+import { MicrophoneIcon } from "@phosphor-icons/react/dist/ssr";
+import { AgentControlBar } from "@/components/livekit/agent-control-bar/agent-control-bar";
+import { TrackDeviceSelect } from "@/components/livekit/agent-control-bar/track-device-select";
+import { TrackSelector } from "@/components/livekit/agent-control-bar/track-selector";
+import { TrackToggle } from "@/components/livekit/agent-control-bar/track-toggle";
+import {
+  Alert,
+  AlertDescription,
+  AlertTitle,
+  alertVariants,
+} from "@/components/livekit/alert";
+import { AlertToast } from "@/components/livekit/alert-toast";
+import { Button, buttonVariants } from "@/components/livekit/button";
+import { ChatEntry } from "@/components/livekit/chat-entry";
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from '@/components/livekit/select';
-import { ShimmerText } from '@/components/livekit/shimmer-text';
-import { Toggle, toggleVariants } from '@/components/livekit/toggle';
-import { cn } from '@/lib/utils';
+} from "@/components/livekit/select";
+import { ShimmerText } from "@/components/livekit/shimmer-text";
+import { Toggle, toggleVariants } from "@/components/livekit/toggle";
+import { cn } from "@/lib/utils";
 
-type toggleVariantsType = VariantProps<typeof toggleVariants>['variant'];
-type toggleVariantsSizeType = VariantProps<typeof toggleVariants>['size'];
-type buttonVariantsType = VariantProps<typeof buttonVariants>['variant'];
-type buttonVariantsSizeType = VariantProps<typeof buttonVariants>['size'];
-type alertVariantsType = VariantProps<typeof alertVariants>['variant'];
+type toggleVariantsType = VariantProps<typeof toggleVariants>["variant"];
+type toggleVariantsSizeType = VariantProps<typeof toggleVariants>["size"];
+type buttonVariantsType = VariantProps<typeof buttonVariants>["variant"];
+type buttonVariantsSizeType = VariantProps<typeof buttonVariants>["size"];
+type alertVariantsType = VariantProps<typeof alertVariants>["variant"];
 
 interface ContainerProps {
   componentName?: string;
@@ -34,7 +39,7 @@ interface ContainerProps {
 
 function Container({ componentName, children, className }: ContainerProps) {
   return (
-    <div className={cn('space-y-4', className)}>
+    <div className={cn("space-y-4", className)}>
       <h3 className="text-foreground text-2xl font-bold">
         <span className="tracking-tight">{componentName}</span>
       </h3>
@@ -46,13 +51,19 @@ function Container({ componentName, children, className }: ContainerProps) {
 }
 
 function StoryTitle({ children }: { children: React.ReactNode }) {
-  return <h4 className="text-muted-foreground mb-2 font-mono text-xs uppercase">{children}</h4>;
+  return (
+    <h4 className="text-muted-foreground mb-2 font-mono text-xs uppercase">
+      {children}
+    </h4>
+  );
 }
 
 export default function Base() {
   return (
     <>
-      <h2 className="mt-40 mb-8 text-4xl font-extralight tracking-tight">Primitives</h2>
+      <h2 className="mt-40 mb-8 text-4xl font-extralight tracking-tight">
+        Primitives
+      </h2>
 
       {/* Button */}
       <Container componentName="Button">
@@ -67,23 +78,35 @@ export default function Base() {
             </tr>
           </thead>
           <tbody className="[&_td]:p-2 [&_td:not(:first-child)]:text-center">
-            {['default', 'primary', 'secondary', 'outline', 'ghost', 'link', 'destructive'].map(
-              (variant) => (
-                <tr key={variant}>
-                  <td className="text-right font-mono text-xs font-normal uppercase">{variant}</td>
-                  {['sm', 'default', 'lg', 'icon'].map((size) => (
-                    <td key={size}>
-                      <Button
-                        variant={variant as buttonVariantsType}
-                        size={size as buttonVariantsSizeType}
-                      >
-                        {size === 'icon' ? <MicrophoneIcon size={16} weight="bold" /> : 'Button'}
-                      </Button>
-                    </td>
-                  ))}
-                </tr>
-              )
-            )}
+            {[
+              "default",
+              "primary",
+              "secondary",
+              "outline",
+              "ghost",
+              "link",
+              "destructive",
+            ].map((variant) => (
+              <tr key={variant}>
+                <td className="text-right font-mono text-xs font-normal uppercase">
+                  {variant}
+                </td>
+                {["sm", "default", "lg", "icon"].map((size) => (
+                  <td key={size}>
+                    <Button
+                      variant={variant as buttonVariantsType}
+                      size={size as buttonVariantsSizeType}
+                    >
+                      {size === "icon" ? (
+                        <MicrophoneIcon size={16} weight="bold" />
+                      ) : (
+                        "Button"
+                      )}
+                    </Button>
+                  </td>
+                ))}
+              </tr>
+            ))}
           </tbody>
         </table>
       </Container>
@@ -101,16 +124,22 @@ export default function Base() {
             </tr>
           </thead>
           <tbody className="[&_td]:p-2 [&_td:not(:first-child)]:text-center">
-            {['default', 'primary', 'secondary', 'outline'].map((variant) => (
+            {["default", "primary", "secondary", "outline"].map((variant) => (
               <tr key={variant}>
-                <td className="text-right font-mono text-xs font-normal uppercase">{variant}</td>
-                {['sm', 'default', 'lg', 'icon'].map((size) => (
+                <td className="text-right font-mono text-xs font-normal uppercase">
+                  {variant}
+                </td>
+                {["sm", "default", "lg", "icon"].map((size) => (
                   <td key={size}>
                     <Toggle
                       size={size as toggleVariantsSizeType}
                       variant={variant as toggleVariantsType}
                     >
-                      {size === 'icon' ? <MicrophoneIcon size={16} weight="bold" /> : 'Toggle'}
+                      {size === "icon" ? (
+                        <MicrophoneIcon size={16} weight="bold" />
+                      ) : (
+                        "Toggle"
+                      )}
                     </Toggle>
                   </td>
                 ))}
@@ -122,12 +151,14 @@ export default function Base() {
 
       {/* Alert */}
       <Container componentName="Alert">
-        {['default', 'destructive'].map((variant) => (
+        {["default", "destructive"].map((variant) => (
           <div key={variant}>
             <StoryTitle>{variant}</StoryTitle>
             <Alert key={variant} variant={variant as alertVariantsType}>
               <AlertTitle>Alert {variant} title</AlertTitle>
-              <AlertDescription>This is a {variant} alert description.</AlertDescription>
+              <AlertDescription>
+                This is a {variant} alert description.
+              </AlertDescription>
             </Alert>
           </div>
         ))}
@@ -165,7 +196,9 @@ export default function Base() {
         </div>
       </Container>
 
-      <h2 className="mt-40 mb-4 text-4xl font-extralight tracking-tight">Components</h2>
+      <h2 className="mt-40 mb-4 text-4xl font-extralight tracking-tight">
+        Components
+      </h2>
 
       {/* Agent control bar */}
       <Container componentName="AgentControlBar">

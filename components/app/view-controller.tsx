@@ -1,11 +1,11 @@
-'use client';
+"use client";
 
-import { useRef } from 'react';
-import { AnimatePresence, motion } from 'motion/react';
-import { useRoomContext } from '@livekit/components-react';
-import { useSession } from '@/components/app/session-provider';
-import { SessionView } from '@/components/app/session-view';
-import { WelcomeView } from '@/components/app/welcome-view';
+import { useRef } from "react";
+import { AnimatePresence, motion } from "motion/react";
+import { useRoomContext } from "@livekit/components-react";
+import { useSession } from "@/components/app/session-provider";
+import { SessionView } from "@/components/app/session-view";
+import { WelcomeView } from "@/components/app/welcome-view";
 
 const MotionWelcomeView = motion.create(WelcomeView);
 const MotionSessionView = motion.create(SessionView);
@@ -19,12 +19,12 @@ const VIEW_MOTION_PROPS = {
       opacity: 0,
     },
   },
-  initial: 'hidden',
-  animate: 'visible',
-  exit: 'hidden',
+  initial: "hidden",
+  animate: "visible",
+  exit: "hidden",
   transition: {
     duration: 0.5,
-    ease: 'linear',
+    ease: "linear",
   },
 };
 
@@ -38,7 +38,7 @@ export function ViewController() {
 
   // disconnect room after animation completes
   const handleAnimationComplete = () => {
-    if (!isSessionActiveRef.current && room.state !== 'disconnected') {
+    if (!isSessionActiveRef.current && room.state !== "disconnected") {
       room.disconnect();
     }
   };

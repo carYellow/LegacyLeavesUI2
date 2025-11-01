@@ -1,7 +1,7 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Room, RoomEvent, TokenSource } from 'livekit-client';
-import { AppConfig } from '@/app-config';
-import { toastAlert } from '@/components/livekit/alert-toast';
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Room, RoomEvent, TokenSource } from "livekit-client";
+import { AppConfig } from "@/app-config";
+import { toastAlert } from "@/components/livekit/alert-toast";
 
 export function useRoom(appConfig: AppConfig) {
   const aborted = useRef(false);
@@ -15,7 +15,7 @@ export function useRoom(appConfig: AppConfig) {
 
     function onMediaDevicesError(error: Error) {
       toastAlert({
-        title: 'Encountered an error with your media devices',
+        title: "Encountered an error with your media devices",
         description: `${error.name}: ${error.message}`,
       });
     }
@@ -40,16 +40,17 @@ export function useRoom(appConfig: AppConfig) {
     () =>
       TokenSource.custom(async () => {
         const url = new URL(
-          process.env.NEXT_PUBLIC_CONN_DETAILS_ENDPOINT ?? '/api/connection-details',
-          window.location.origin
+          process.env.NEXT_PUBLIC_CONN_DETAILS_ENDPOINT ??
+            "/api/connection-details",
+          window.location.origin,
         );
 
         try {
           const res = await fetch(url.toString(), {
-            method: 'POST',
+            method: "POST",
             headers: {
-              'Content-Type': 'application/json',
-              'X-Sandbox-Id': appConfig.sandboxId ?? '',
+              "Content-Type": "application/json",
+              "X-Sandbox-Id": appConfig.sandboxId ?? "",
             },
             body: JSON.stringify({
               room_config: appConfig.agentName
@@ -61,17 +62,17 @@ export function useRoom(appConfig: AppConfig) {
           });
           return await res.json();
         } catch (error) {
-          console.error('Error fetching connection details:', error);
-          throw new Error('Error fetching connection details!');
+          console.error("Error fetching connection details:", error);
+          throw new Error("Error fetching connection details!");
         }
       }),
-    [appConfig]
+    [appConfig],
   );
 
   const startSession = useCallback(() => {
     setIsSessionActive(true);
 
-    if (room.state === 'disconnected') {
+    if (room.state === "disconnected") {
       const { isPreConnectBufferEnabled } = appConfig;
       Promise.all([
         room.localParticipant.setMicrophoneEnabled(true, undefined, {
@@ -80,7 +81,10 @@ export function useRoom(appConfig: AppConfig) {
         tokenSource
           .fetch({ agentName: appConfig.agentName })
           .then((connectionDetails) =>
-            room.connect(connectionDetails.serverUrl, connectionDetails.participantToken)
+            room.connect(
+              connectionDetails.serverUrl,
+              connectionDetails.participantToken,
+            ),
           ),
       ]).catch((error) => {
         if (aborted.current) {
@@ -93,7 +97,7 @@ export function useRoom(appConfig: AppConfig) {
         }
 
         toastAlert({
-          title: 'There was an error connecting to the agent',
+          title: "There was an error connecting to the agent",
           description: `${error.name}: ${error.message}`,
         });
       });

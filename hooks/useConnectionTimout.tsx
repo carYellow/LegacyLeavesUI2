@@ -1,9 +1,17 @@
-import { useEffect } from 'react';
-import { type AgentState, useRoomContext, useVoiceAssistant } from '@livekit/components-react';
-import { toastAlert } from '@/components/livekit/alert-toast';
+import { useEffect } from "react";
+import {
+  type AgentState,
+  useRoomContext,
+  useVoiceAssistant,
+} from "@livekit/components-react";
+import { toastAlert } from "@/components/livekit/alert-toast";
 
 function isAgentAvailable(agentState: AgentState) {
-  return agentState == 'listening' || agentState == 'thinking' || agentState == 'speaking';
+  return (
+    agentState == "listening" ||
+    agentState == "thinking" ||
+    agentState == "speaking"
+  );
 }
 
 export function useConnectionTimeout(timout = 20_000) {
@@ -14,12 +22,12 @@ export function useConnectionTimeout(timout = 20_000) {
     const timeout = setTimeout(() => {
       if (!isAgentAvailable(agentState)) {
         const reason =
-          agentState === 'connecting'
-            ? 'Agent did not join the room. '
-            : 'Agent connected but did not complete initializing. ';
+          agentState === "connecting"
+            ? "Agent did not join the room. "
+            : "Agent connected but did not complete initializing. ";
 
         toastAlert({
-          title: 'Session ended',
+          title: "Session ended",
           description: (
             <p className="w-full">
               {reason}
